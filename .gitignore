@@ -1,0 +1,48 @@
+# Virtual environments
+.venv/
+venv/
+
+# Python outputs
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Tool caches
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Coverage outputs
+.coverage
+.coverage.*
+coverage.json
+htmlcov/
+coverage.xml
+
+# Build outputs
+build/
+dist/
+
+# Local secrets and settings
+.env
+.env.*
+!.env.example
+
+# Generated media
+*.mp4
+*.mov
+*.webm
+outputs/
+
+# Temporary local input data
+data/local/
+
+# macOS metadata
+.DS_Store
+
+# Kiro local state
+.kiro/specs/**/tasks.meta.json
+.kiro/sessions/
+.kiro/cache/
+.kiro/logs/
+.kiro/**/*.local.*
