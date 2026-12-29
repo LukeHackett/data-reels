@@ -1,0 +1,8 @@
+# actionlint 1.7.12 (latest) does not yet list GitHub's Ubuntu 26.04 hosted
+# runner labels, which are GA and used by the Build workflow (rhysd/actionlint#682).
+# Declare them as known labels so the runner-label rule keeps checking every
+# other label. Remove this file once a released actionlint includes them.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
+    - ubuntu-26.04-arm
