@@ -46,19 +46,19 @@ This plan adds the zizmor and Ruff SARIF jobs in a new Security workflow, the zi
   - Run `uv run --locked ruff check --output-format sarif --output-file /tmp/ruff.sarif src tests`, confirm the file is produced, and run the workflow's `jq` expression against it to confirm absolute `file://` URIs become repository-relative paths. Fix any findings before continuing.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 2.1, 2.2, 2.3, 2.4, 2.5, 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.3, 4.4, 4.5, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 8.1_
 
-- [-] 10. Verify the workflows end to end on a pull request
+- [x] 10. Verify the workflows end to end on a pull request
   - Open a pull request and confirm the Security workflow runs and both jobs succeed. Confirm `zizmor` and `ruff` analyses appear using `gh api repos/LukeHackett/data-reels/code-scanning/analyses`. Confirm the Build lint job runs actionlint and shellcheck, the coverage comment still posts, and `Build status` passes after checkout hardening.
   - _Requirements: 1.1, 2.1, 2.2, 2.3, 2.4, 2.5, 4.1, 4.2, 4.3, 4.4, 4.5, 7.1, 7.3, 7.4, 7.5, 7.6, 7.8, 8.1_
 
-- [~] 11. Confirm zizmor rejects a branch-pinned action
+- [x] 11. Confirm zizmor rejects a branch-pinned action
   - On a scratch branch, change one workflow reference to a branch pin such as `actions/checkout@main` and confirm the Security run reports an `unpinned-uses` finding. Discard the scratch branch without merging it.
   - _Requirements: 3.2_
 
-- [~] 12. Confirm Ruff findings are reported without failing the job
+- [x] 12. Confirm Ruff findings are reported without failing the job
   - On a scratch branch, add a Ruff violation such as an unused import under `src`. Confirm the `ruff-sarif` job still succeeds, a `ruff` analysis is uploaded, and the finding appears in code scanning against the correct file path. Discard the scratch branch without merging it.
   - _Requirements: 7.5, 7.6, 7.7_
 
-- [~] 13. Verify behaviour after merging
+- [x] 13. Verify behaviour after merging
   - After merging, confirm the push-to-`main` Security run completes and the Security tab shows both the zizmor and Ruff analyses. Confirm `SECURITY.md` renders with a working private reporting link. Verify the weekly cron expression and timezone by inspection and rely on the first scheduled run.
   - _Requirements: 1.2, 1.3, 5.1, 5.2, 5.3, 5.4, 6.1, 6.2_
 
