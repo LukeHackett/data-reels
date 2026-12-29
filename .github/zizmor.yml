@@ -1,0 +1,12 @@
+rules:
+  unpinned-uses:
+    config:
+      policies:
+        # Allow version tags (e.g. actions/checkout@v7.0.1) instead of requiring commit SHAs.
+        "*": ref-pin
+  self-repository:
+    ignore:
+      # Prefer "uses: $/..." once actionlint supports it (rhysd/actionlint#711, #780).
+      # Until then actionlint rejects "$/", so both workflows keep "./...".
+      - build.yml
+      - security.yml

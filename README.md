@@ -92,6 +92,8 @@ The Test job also creates or updates one sticky pull-request comment marked for 
 
 The workflow requests read-only repository contents access by default. Only Test receives `pull-requests: write`, and only Build status receives `actions: read`. It does not publish Python distributions or container images, create releases, push to a registry, use registry credentials, deploy Lambda functions, or run QEMU. It does not build wheels or source distributions; the image is built locally by the workflow and is not published.
 
+The separate `Security` workflow in `.github/workflows/security.yml` runs on pull requests targeting `main`, pushes to `main`, and weekly on Sunday at 08:00 Europe/London. Zizmor audits the GitHub Actions workflows and the Ruff job lints the Python source; both upload SARIF reports to GitHub code scanning under the `zizmor` and `ruff` categories. The Ruff job is report-only because the Build workflow already gates on Ruff. The Build workflow's Lint job also runs actionlint over the GitHub Actions workflows and shellcheck over shell scripts in `.github/actions`.
+
 ## Dependency updates
 
 Dependabot checks for GitHub Actions and uv updates weekly on Sunday at 08:00 Europe/London. Each update entry allows up to 10 open pull requests. The GitHub Actions entry covers the repository root and local composite actions under `.github/actions/*`, with all Actions updates collected in the `github-actions` group. The uv entry covers the repository root and updates `pyproject.toml` and `uv.lock`, with all Python updates collected in the `python-dependencies` group. There is no separate pip update entry.
@@ -101,6 +103,10 @@ Both entries have a seven-day default cooldown. The uv entry extends the cooldow
 The uv updates use one group because Dependabot's uv support does not reliably separate production and development `dependency-type` groups. Grouping all Python updates together avoids a separate pull request for every package while keeping runtime and development dependencies in the same batch.
 
 Dependabot pull requests target `main` and use the same `Build status` required check as other pull requests. Their coverage comments remain best-effort because Dependabot can receive a read-only token; a comment failure does not fail Test or Build status. Dependency pull requests are not auto-approved or auto-merged.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for supported versions and how to report a vulnerability privately through GitHub.
 
 ## Contributing
 
