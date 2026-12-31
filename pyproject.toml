@@ -17,8 +17,13 @@ dependencies = [
     "pydantic>=2.0",
 ]
 
+[project.scripts]
+datareels = "datareels.cli:main"
+
 [dependency-groups]
 dev = [
+    "archunitpython>=1.9.1",
+    "hypothesis>=6.179.0",
     "mypy",
     "poethepoet",
     "pytest",
