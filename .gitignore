@@ -36,6 +36,7 @@ outputs/
 
 # Temporary local input data
 data/local/
+tmp/
 
 # macOS metadata
 .DS_Store
