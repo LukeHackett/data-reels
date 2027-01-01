@@ -200,6 +200,7 @@ source = { editable = "." }
 dependencies = [
     { name = "boto3" },
     { name = "matplotlib" },
+    { name = "numpy" },
     { name = "pandas" },
     { name = "pydantic" },
 ]
@@ -220,6 +221,7 @@ dev = [
 requires-dist = [
     { name = "boto3" },
     { name = "matplotlib" },
+    { name = "numpy" },
     { name = "pandas" },
     { name = "pydantic", specifier = ">=2.0" },
 ]

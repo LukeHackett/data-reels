@@ -14,6 +14,8 @@ from enum import IntEnum, StrEnum
 from pathlib import Path
 from typing import Final
 
+from datareels.path_safety import PathIdentityError, paths_identify_same_file
+
 ERROR_REPORT_COLUMNS: Final[tuple[str, ...]] = (
     "file",
     "line",
@@ -206,25 +208,13 @@ def _source_collision_failure(
 ) -> ValidationIssue | None:
     """Return an output failure when the destination could overwrite the source."""
 
-    source_path = Path(source)
     collision_message = (
         "could not write error report: destination identifies the source CSV"
     )
 
     try:
-        if source_path.resolve() == destination.resolve():
-            return _error_report_failure(destination, collision_message)
-    except (OSError, RuntimeError, ValueError) as exc:
-        return _error_report_failure(
-            destination,
-            f"could not write error report: could not verify destination safety: {exc}",
-        )
-
-    try:
-        same_file = os.path.samefile(source_path, destination)
-    except FileNotFoundError:
-        return None
-    except OSError as exc:
+        same_file = paths_identify_same_file(source, destination)
+    except PathIdentityError as exc:
         return _error_report_failure(
             destination,
             f"could not write error report: could not verify destination safety: {exc}",
