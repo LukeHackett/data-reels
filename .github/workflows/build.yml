@@ -67,6 +67,15 @@ jobs:
       - name: Set up Python and uv
         uses: ./.github/actions/setup-python-uv
 
+      - name: Install FFmpeg for encoder integration tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+          ffmpeg -hide_banner -encoders | grep -E ' (libx264|libopenh264) '
+          ffprobe -version >/dev/null
+
       - name: Run tests with coverage
         run: uv run --locked poe test:cov
 
@@ -146,7 +155,18 @@ jobs:
           context: .
           platforms: linux/arm64
           push: false
+          load: true
           tags: datareels:ci
+
+      - name: Run container render smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --platform linux/arm64 \
+            --entrypoint python \
+            --workdir /var/task \
+            --volume "${GITHUB_WORKSPACE}/scripts/container_render_smoke.py:/tmp/container_render_smoke.py:ro" \
+            datareels:ci /tmp/container_render_smoke.py
 
   build-status:
     name: Build status

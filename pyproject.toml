@@ -13,6 +13,7 @@ license-files = ["LICENSE"]
 dependencies = [
     "boto3",
     "matplotlib",
+    "numpy",
     "pandas",
     "pydantic>=2.0",
 ]
@@ -75,5 +76,19 @@ test = "pytest"
 "test:watch" = "ptw ."
 "test:cov" = "pytest --cov=datareels --cov-report=term-missing --cov-report=json:coverage.json"
 check = ["format:check", "lint", "type:check", "test:cov"]
-build = "docker buildx build --platform linux/arm64 -t datareels:local ."
-validate = ["check", "build"]
+build = "docker buildx build --platform linux/arm64 --load -t datareels:local ."
+validate = ["check", "container-build", "container-render-smoke"]
+
+[tool.poe.tasks.container-build]
+ref = "build"
+help = "Build the Lambda image and load it into the local Docker image store"
+
+[tool.poe.tasks.container-render-smoke]
+cmd = "docker run --rm --platform linux/arm64 --entrypoint python --workdir /var/task -v \"${POE_ROOT}/scripts/container_render_smoke.py:/tmp/container_render_smoke.py:ro\" \"${_image}\" /tmp/container_render_smoke.py"
+help = "Render and probe a short MP4 inside the Lambda container image"
+
+[[tool.poe.tasks.container-render-smoke.args]]
+name = "_image"
+positional = true
+default = "datareels:local"
+help = "Image tag to smoke test; CI passes datareels:ci"
